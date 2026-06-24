@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>faith. fashion. flora.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #efe9d8;
+    --paper-deep: #e6decb;
+    --card: #f9f5ea;
+    --ink: #2e2a20;
+    --ink-soft: #6b6353;
+    --forest: #3e5443;
+    --forest-deep: #2c3d33;
+    --rose: #bd7e6c;
+    --gold: #b98a3d;
+    --tape: #e3d6b4;
+    --tape-2: #d9c9e0;
+    --line: rgba(46,42,32,0.16);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Karla', sans-serif;
+    line-height:1.6;
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(255,255,255,0.35), transparent 45%),
+      radial-gradient(circle at 90% 80%, rgba(255,255,255,0.25), transparent 40%);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit;}
+  img{display:block; max-width:100%;}
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- shared bits ---------- */
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Karla', sans-serif;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    background:var(--tape);
+    padding:6px 14px 7px;
+    border-radius:2px;
+    transform:rotate(-1.2deg);
+    box-shadow:0 1px 0 rgba(46,42,32,0.08);
+  }
+
+  .tape-corner{position:relative;}
+  .tape-corner::before,
+  .tape-corner::after{
+    content:"";
+    position:absolute;
+    width:46px; height:18px;
+    background:var(--tape);
+    opacity:0.85;
+    box-shadow:0 1px 2px rgba(0,0,0,0.12);
+  }
+  .tape-corner::before{ top:-9px; left:18px; transform:rotate(-7deg); }
+  .tape-corner::after{ top:-9px; right:18px; transform:rotate(6deg); background:var(--tape-2); }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- hero ---------- */
+  header.hero{
+    padding:76px 0 56px;
+    position:relative;
+  }
+  .hero-inner{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:22px;
+  }
+  .wordmark{
+    font-family:'Fraunces', serif;
+    line-height:0.92;
+    font-size:clamp(48px, 11vw, 104px);
+    margin:0;
+  }
+  .wordmark span{display:block;}
+  .w-faith{
+    font-style:italic;
+    font-weight:500;
+    color:var(--forest-deep);
+    margin-left:0;
+  }
+  .w-fashion{
+    font-weight:600;
+    color:var(--rose);
+    margin-left:clamp(20px, 6vw, 64px);
+    letter-spacing:-0.01em;
+  }
+  .w-flora{
+    font-weight:300;
+    color:var(--gold);
+    margin-left:clamp(8px, 3vw, 30px);
+  }
+  .botanical-divider{
+    width:100%;
+    max-width:420px;
+    height:auto;
+    color:var(--forest);
+    opacity:0.65;
+  }
+  .hero-sub{
+    max-width:480px;
+    font-size:17px;
+    color:var(--ink-soft);
+  }
+  .handle-line{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:15px;
+    color:var(--ink);
+  }
+  .cta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:8px;
+  }
+  .btn{
+    font-family:'Karla', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:0.02em;
+    padding:13px 24px;
+    border-radius:999px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary{
+    background:var(--forest-deep);
+    color:var(--paper);
+  }
+  .btn-outline{
+    background:transparent;
+    border:1.5px solid var(--ink);
+    color:var(--ink);
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary:hover{ box-shadow:0 8px 18px rgba(44,61,51,0.25); }
+
+  /* ---------- about ---------- */
+  section.about{
+    padding:64px 0;
+    border-top:1px solid var(--line);
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .portrait-slot{
+    aspect-ratio:4/5;
+    background:linear-gradient(160deg, var(--card), #efe6ce);
+    border-radius:4px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 10px 24px rgba(46,42,32,0.12);
+  }
+  .portrait-slot svg{ width:56px; height:56px; color:var(--ink-soft); opacity:0.5; }
+  .about-copy p{
+    font-size:17px;
+    margin:0 0 16px;
+  }
+  .about-copy .first-line{
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    font-style:italic;
+    color:var(--forest-deep);
+  }
+  .placeholder-note{
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-top:10px;
+    opacity:0.75;
+  }
+
+  /* ---------- pillars ---------- */
+  section.pillars{
+    padding:64px 0 40px;
+    border-top:1px solid var(--line);
+  }
+  .section-heading{
+    font-family:'Fraunces', serif;
+    font-size:clamp(26px,4vw,34px);
+    font-weight:500;
+    margin:0 0 36px;
+  }
+  .pillar-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:28px;
+  }
+  .pillar-card{
+    background:var(--card);
+    border-radius:6px;
+    padding:30px 24px 26px;
+    margin-top:14px;
+    box-shadow:0 10px 26px rgba(46,42,32,0.10);
+  }
+  .pillar-card h3{
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    font-weight:600;
+    margin:14px 0 10px;
+  }
+  .pillar-card p{
+    font-size:15px;
+    color:var(--ink-soft);
+    margin:0 0 18px;
+  }
+  .mini-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:8px;
+  }
+  .mini-slot{
+    aspect-ratio:1/1;
+    border-radius:3px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .mini-slot svg{ width:20px; height:20px; opacity:0.55; }
+  .pillar-faith .mini-slot{ background:#e4ebe2; }
+  .pillar-fashion .mini-slot{ background:#f1e1dc; }
+  .pillar-flora .mini-slot{ background:#f1e9d3; }
+  .pillar-faith svg{ color:var(--forest); }
+  .pillar-fashion svg{ color:var(--rose); }
+  .pillar-flora svg{ color:var(--gold); }
+
+  /* ---------- feed grid ---------- */
+  section.feed{
+    padding:60px 0 70px;
+    border-top:1px solid var(--line);
+  }
+  .feed-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:14px;
+  }
+  .feed-slot{
+    position:relative;
+    aspect-ratio:1/1;
+    border-radius:4px;
+    overflow:hidden;
+    background:linear-gradient(150deg, var(--card), var(--paper-deep));
+  }
+  .feed-slot svg{
+    position:absolute;
+    top:50%; left:50%;
+    width:30px; height:30px;
+    transform:translate(-50%,-50%);
+    color:var(--ink-soft);
+    opacity:0.45;
+  }
+  .feed-caption{
+    position:absolute;
+    inset:auto 0 0 0;
+    padding:10px 12px;
+    font-size:12px;
+    letter-spacing:0.04em;
+    color:#fff;
+    background:linear-gradient(0deg, rgba(46,42,32,0.78), transparent);
+    transform:translateY(100%);
+    transition:transform 0.25s ease;
+  }
+  .feed-slot:hover .feed-caption{ transform:translateY(0); }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:60px 0 50px;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  footer .tag{ margin-bottom:18px; }
+  footer h2{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(26px,4vw,36px);
+    margin:0 0 14px;
+  }
+  footer p{ color:var(--ink-soft); margin:0 0 26px; }
+  .footer-btns{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .made-with{ margin-top:40px; font-size:12px; color:var(--ink-soft); opacity:0.7; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 760px){
+    .about-grid{ grid-template-columns:1fr; }
+    .portrait-slot{ max-width:200px; }
+    .pillar-grid{ grid-template-columns:1fr; }
+    header.hero{ padding:56px 0 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="tag">a small online journal</span>
+
+    <h1 class="wordmark">
+      <span class="w-faith">faith</span>
+      <span class="w-fashion">fashion</span>
+      <span class="w-flora">flora</span>
+    </h1>
+
+    <svg class="botanical-divider" viewBox="0 0 420 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M5 20 C 60 5, 100 35, 150 18 C 200 2, 240 32, 290 18 C 330 6, 370 30, 415 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="150" cy="18" r="3" fill="currentColor"/>
+      <circle cx="290" cy="18" r="3" fill="currentColor"/>
+    </svg>
+
+    <p class="hero-sub">This is where I keep the things that fill me up — the verses I underline twice, the outfits that make me feel like myself, and whatever's quietly blooming outside my window.</p>
+
+    <p class="handle-line">@faithfashionflora</p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.instagram.com/faithfashionflora" target="_blank" rel="noopener">Follow along on Instagram</a>
+      <a class="btn btn-outline" href="#pillars">See what I share</a>
+    </div>
+  </div>
+</header>
+
+<section class="about">
+  <div class="wrap about-grid">
+    <div class="portrait-slot tape-corner reveal">
+      <!-- Swap this div's background for: background-image:url('your-photo.jpg'); background-size:cover; -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-4 3.2-6.5 7-6.5s7 2.5 7 6.5"/></svg>
+    </div>
+    <div class="about-copy reveal">
+      <p class="first-line">Hi, I'm Kavita.</p>
+      <p>I started this page as a place to slow down — somewhere between an MBA, job applications, and everyday life in Houston. Faith keeps me steady, getting dressed with intention helps me show up as myself, and noticing what's growing nearby reminds me to look closer at the ordinary things.</p>
+      <p>Most days you'll find me journaling a verse, restyling something from my closet, or crouched over a flower bed with my phone. This page is just a little of all three.</p>
+      <p class="placeholder-note">Swap in your own portrait above — replace the SVG block with an &lt;img&gt; tag or set a background-image on .portrait-slot.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pillars" id="pillars">
+  <div class="wrap">
+    <h2 class="section-heading">three things I keep coming back to</h2>
+    <div class="pillar-grid">
+
+      <article class="pillar-card pillar-faith reveal">
+        <span class="tag">faith notes</span>
+        <h3>Faith Notes</h3>
+        <p>Verses I keep underlining, prayers scribbled in the margins, and the small steady moments that keep me grounded on the harder weeks.</p>
+        <div class="mini-grid">
+          <div class="mini-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v18M5 8h14"/></svg></div>
+          <div class="mini-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21c4-4 7-7 7-11a7 7 0 10-14 0c0 4 3 7 7 11z"/></svg></div>
+          <div class="mini-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19h16M6 19V9l6-5 6 5v10"/></svg></div>
+        </div>
+      </article>
+
+      <article class="pillar-card pillar-fashion reveal">
+        <span class="tag">style pages</span>
+        <h3>Style Pages</h3>
+        <p>Outfits built around comfort and color, thrifted finds I'm proud of, and the quiet confidence of wearing something that actually feels like you.</p>
+        <div class="mini-grid">
+          <div class="mini-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 4l3 2 3-2 3 3-2 2 2 13H6L8 9 6 7z"/></svg></div>
+          <div class="mini-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3"/><path d="M6 21l1-7h10l1 7"/></svg></div>
+          <div class="mini-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7l8-4 8 4-8 4-8-4zm0 0v10l8 4 8-4V7"/></svg></div>
+        </div>
+      </article>
+
+      <article class="pillar-card pillar-flora reveal">
+        <span class="tag">field notes</span>
+        <h3>Field Notes</h3>
+        <p>Petals pressed between book pages, garden notes, and a little proof that slowing down to look closely is its own kind of prayer.</p>
+        <div class="mini-grid">
+          <div class="mini-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c2 3 2 6 0 9-2-3-2-6 0-9zM12 12v9M7 17c1.5-1 3-1 5 0M17 17c-1.5-1-3-1-5 0"/></svg></div>
+          <div class="mini-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg></div>
+          <div class="mini-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20c4-8 8-12 16-16M9 9c1 2 1 4 0 6M14 5c1 2 1 4 0 6"/></svg></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="feed">
+  <div class="wrap">
+    <h2 class="section-heading">from the feed</h2>
+    <div class="feed-grid">
+
+      <div class="feed-slot reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M5 8h14"/></svg>
+        <div class="feed-caption">Sunday verse</div>
+      </div>
+      <div class="feed-slot reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 4l3 2 3-2 3 3-2 2 2 13H6L8 9 6 7z"/></svg>
+        <div class="feed-caption">Thrifted &amp; true</div>
+      </div>
+      <div class="feed-slot reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3c2 3 2 6 0 9-2-3-2-6 0-9zM12 12v9"/></svg>
+        <div class="feed-caption">Backyard blooms</div>
+      </div>
+      <div class="feed-slot reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="3"/><path d="M6 21l1-7h10l1 7"/></svg>
+        <div class="feed-caption">Getting ready</div>
+      </div>
+      <div class="feed-slot reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 19h16M6 19V9l6-5 6 5v10"/></svg>
+        <div class="feed-caption">Morning pages</div>
+      </div>
+      <div class="feed-slot reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>
+        <div class="feed-caption">What's growing</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="tag">come say hi</span>
+    <h2>Let's be internet friends.</h2>
+    <p>New posts most weeks — faith, fit checks, and flowers, in no particular order.</p>
+    <div class="footer-btns">
+      <a class="btn btn-primary" href="https://www.instagram.com/faithfashionflora" target="_blank" rel="noopener">DM me on Instagram</a>
+      <!-- Add your email here if you'd like a contact option: <a class="btn btn-outline" href="mailto:youremail@example.com">Email me</a> -->
+    </div>
+    <p class="made-with">@faithfashionflora · made with care</p>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('is-visible'); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
